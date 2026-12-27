@@ -1,0 +1,548 @@
+{
+  "model_name": "Random Forest",
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "target": "Potability",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cross_validation_folds": 3,
+  "selection_criterion": "0.4 * CV macro F1 + 0.35 * CV potable-class F1 + 0.25 * CV potable-class precision",
+  "test_metrics": {
+    "accuracy": 0.6432926829268293,
+    "precision": 0.5523809523809524,
+    "recall": 0.453125,
+    "f1": 0.4978540772532189,
+    "macro_f1": 0.6106291662861839,
+    "confusion_matrix": [
+      [
+        306,
+        94
+      ],
+      [
+        140,
+        116
+      ]
+    ],
+    "classification_report": {
+      "Not potable (0)": {
+        "precision": 0.6860986547085202,
+        "recall": 0.765,
+        "f1-score": 0.723404255319149,
+        "support": 400.0
+      },
+      "Potable (1)": {
+        "precision": 0.5523809523809524,
+        "recall": 0.453125,
+        "f1-score": 0.4978540772532189,
+        "support": 256.0
+      },
+      "accuracy": 0.6432926829268293,
+      "macro avg": {
+        "precision": 0.6192398035447363,
+        "recall": 0.6090625000000001,
+        "f1-score": 0.6106291662861839,
+        "support": 656.0
+      },
+      "weighted avg": {
+        "precision": 0.6339161367270303,
+        "recall": 0.6432926829268293,
+        "f1-score": 0.6353846736348836,
+        "support": 656.0
+      }
+    }
+  },
+  "model_comparison": {
+    "Random Forest": {
+      "cv_macro_f1": 0.6411438666737997,
+      "cv_potable_recall": 0.5078201368523949,
+      "cv_potable_precision": 0.5855600616896098,
+      "cv_potable_f1": 0.5438354190558616,
+      "cv_selection_score": 0.593189958761474,
+      "test": {
+        "accuracy": 0.6432926829268293,
+        "precision": 0.5523809523809524,
+        "recall": 0.453125,
+        "f1": 0.4978540772532189,
+        "macro_f1": 0.6106291662861839,
+        "confusion_matrix": [
+          [
+            306,
+            94
+          ],
+          [
+            140,
+            116
+          ]
+        ],
+        "classification_report": {
+          "Not potable (0)": {
+            "precision": 0.6860986547085202,
+            "recall": 0.765,
+            "f1-score": 0.723404255319149,
+            "support": 400.0
+          },
+          "Potable (1)": {
+            "precision": 0.5523809523809524,
+            "recall": 0.453125,
+            "f1-score": 0.4978540772532189,
+            "support": 256.0
+          },
+          "accuracy": 0.6432926829268293,
+          "macro avg": {
+            "precision": 0.6192398035447363,
+            "recall": 0.6090625000000001,
+            "f1-score": 0.6106291662861839,
+            "support": 656.0
+          },
+          "weighted avg": {
+            "precision": 0.6339161367270303,
+            "recall": 0.6432926829268293,
+            "f1-score": 0.6353846736348836,
+            "support": 656.0
+          }
+        }
+      },
+      "best_parameters": {
+        "classifier__n_estimators": 400,
+        "classifier__min_samples_leaf": 2,
+        "classifier__max_features": "sqrt",
+        "classifier__max_depth": null
+      }
+    },
+    "Extra Trees": {
+      "cv_macro_f1": 0.633828943310237,
+      "cv_potable_recall": 0.471626128457248,
+      "cv_potable_precision": 0.5920264362121209,
+      "cv_potable_f1": 0.5247349183458634,
+      "cv_selection_score": 0.5851954077981772,
+      "test": {
+        "accuracy": 0.6753048780487805,
+        "precision": 0.612565445026178,
+        "recall": 0.45703125,
+        "f1": 0.5234899328859061,
+        "macro_f1": 0.638623579159716,
+        "confusion_matrix": [
+          [
+            326,
+            74
+          ],
+          [
+            139,
+            117
+          ]
+        ],
+        "classification_report": {
+          "Not potable (0)": {
+            "precision": 0.7010752688172043,
+            "recall": 0.815,
+            "f1-score": 0.753757225433526,
+            "support": 400.0
+          },
+          "Potable (1)": {
+            "precision": 0.612565445026178,
+            "recall": 0.45703125,
+            "f1-score": 0.5234899328859061,
+            "support": 256.0
+          },
+          "accuracy": 0.6753048780487805,
+          "macro avg": {
+            "precision": 0.6568203569216912,
+            "recall": 0.636015625,
+            "f1-score": 0.638623579159716,
+            "support": 656.0
+          },
+          "weighted avg": {
+            "precision": 0.6665348497768038,
+            "recall": 0.6753048780487805,
+            "f1-score": 0.6638968185856743,
+            "support": 656.0
+          }
+        }
+      },
+      "best_parameters": {
+        "classifier__n_estimators": 250,
+        "classifier__min_samples_leaf": 4,
+        "classifier__max_features": 0.8,
+        "classifier__max_depth": 24
+      }
+    },
+    "Gradient Boosting": {
+      "cv_macro_f1": 0.5415911239026386,
+      "cv_potable_recall": 0.22501868782703696,
+      "cv_potable_precision": 0.6082762207239836,
+      "cv_potable_f1": 0.327980127492928,
+      "cv_selection_score": 0.48349854936457615,
+      "test": {
+        "accuracy": 0.649390243902439,
+        "precision": 0.6666666666666666,
+        "recall": 0.203125,
+        "f1": 0.31137724550898205,
+        "macro_f1": 0.5381017106890513,
+        "confusion_matrix": [
+          [
+            374,
+            26
+          ],
+          [
+            204,
+            52
+          ]
+        ],
+        "classification_report": {
+          "Not potable (0)": {
+            "precision": 0.6470588235294118,
+            "recall": 0.935,
+            "f1-score": 0.7648261758691206,
+            "support": 400.0
+          },
+          "Potable (1)": {
+            "precision": 0.6666666666666666,
+            "recall": 0.203125,
+            "f1-score": 0.31137724550898205,
+            "support": 256.0
+          },
+          "accuracy": 0.649390243902439,
+          "macro avg": {
+            "precision": 0.6568627450980392,
+            "recall": 0.5690625,
+            "f1-score": 0.5381017106890513,
+            "support": 656.0
+          },
+          "weighted avg": {
+            "precision": 0.6547106647537064,
+            "recall": 0.649390243902439,
+            "f1-score": 0.5878704957285787,
+            "support": 656.0
+          }
+        }
+      },
+      "best_parameters": {
+        "classifier__n_estimators": 120,
+        "classifier__min_samples_leaf": 10,
+        "classifier__max_depth": 2,
+        "classifier__learning_rate": 0.1
+      }
+    },
+    "Hist Gradient Boosting": {
+      "cv_macro_f1": 0.6082742209990712,
+      "cv_potable_recall": 0.3698723477660859,
+      "cv_potable_precision": 0.6136815790844227,
+      "cv_potable_f1": 0.46141344096215836,
+      "cv_selection_score": 0.5582247875074896,
+      "test": {
+        "accuracy": 0.6737804878048781,
+        "precision": 0.6666666666666666,
+        "recall": 0.328125,
+        "f1": 0.4397905759162304,
+        "macro_f1": 0.6048415245172549,
+        "confusion_matrix": [
+          [
+            358,
+            42
+          ],
+          [
+            172,
+            84
+          ]
+        ],
+        "classification_report": {
+          "Not potable (0)": {
+            "precision": 0.6754716981132075,
+            "recall": 0.895,
+            "f1-score": 0.7698924731182796,
+            "support": 400.0
+          },
+          "Potable (1)": {
+            "precision": 0.6666666666666666,
+            "recall": 0.328125,
+            "f1-score": 0.4397905759162304,
+            "support": 256.0
+          },
+          "accuracy": 0.6737804878048781,
+          "macro avg": {
+            "precision": 0.6710691823899371,
+            "recall": 0.6115625,
+            "f1-score": 0.6048415245172549,
+            "support": 656.0
+          },
+          "weighted avg": {
+            "precision": 0.6720355882804111,
+            "recall": 0.6737804878048781,
+            "f1-score": 0.6410722205516262,
+            "support": 656.0
+          }
+        }
+      },
+      "best_parameters": {
+        "classifier__max_leaf_nodes": 25,
+        "classifier__max_iter": 160,
+        "classifier__learning_rate": 0.03,
+        "classifier__l2_regularization": 0.5
+      }
+    },
+    "Support Vector Machine": {
+      "cv_macro_f1": 0.6349775485713683,
+      "cv_potable_recall": 0.5733971594502904,
+      "cv_potable_precision": 0.5494121198080409,
+      "cv_potable_f1": 0.5610451835913999,
+      "cv_selection_score": 0.5877098636375475,
+      "test": {
+        "accuracy": 0.6112804878048781,
+        "precision": 0.5019762845849802,
+        "recall": 0.49609375,
+        "f1": 0.49901768172888017,
+        "macro_f1": 0.5907292642766443,
+        "confusion_matrix": [
+          [
+            274,
+            126
+          ],
+          [
+            129,
+            127
+          ]
+        ],
+        "classification_report": {
+          "Not potable (0)": {
+            "precision": 0.6799007444168734,
+            "recall": 0.685,
+            "f1-score": 0.6824408468244084,
+            "support": 400.0
+          },
+          "Potable (1)": {
+            "precision": 0.5019762845849802,
+            "recall": 0.49609375,
+            "f1-score": 0.49901768172888017,
+            "support": 256.0
+          },
+          "accuracy": 0.6112804878048781,
+          "macro avg": {
+            "precision": 0.5909385145009268,
+            "recall": 0.590546875,
+            "f1-score": 0.5907292642766443,
+            "support": 656.0
+          },
+          "weighted avg": {
+            "precision": 0.61046680887272,
+            "recall": 0.6112804878048781,
+            "f1-score": 0.610861075079812,
+            "support": 656.0
+          }
+        }
+      },
+      "best_parameters": {
+        "classifier__kernel": "rbf",
+        "classifier__gamma": "scale",
+        "classifier__C": 5.0
+      }
+    },
+    "Logistic Regression": {
+      "cv_macro_f1": 0.49074726267897667,
+      "cv_potable_recall": 0.4765165890403082,
+      "cv_potable_precision": 0.38501713809840377,
+      "cv_potable_f1": 0.42573288325464037,
+      "cv_selection_score": 0.44155969873531575,
+      "test": {
+        "accuracy": 0.5228658536585366,
+        "precision": 0.41284403669724773,
+        "recall": 0.52734375,
+        "f1": 0.4631217838765009,
+        "macro_f1": 0.5168832513346839,
+        "confusion_matrix": [
+          [
+            208,
+            192
+          ],
+          [
+            121,
+            135
+          ]
+        ],
+        "classification_report": {
+          "Not potable (0)": {
+            "precision": 0.6322188449848024,
+            "recall": 0.52,
+            "f1-score": 0.5706447187928669,
+            "support": 400.0
+          },
+          "Potable (1)": {
+            "precision": 0.41284403669724773,
+            "recall": 0.52734375,
+            "f1-score": 0.4631217838765009,
+            "support": 256.0
+          },
+          "accuracy": 0.5228658536585366,
+          "macro avg": {
+            "precision": 0.5225314408410251,
+            "recall": 0.523671875,
+            "f1-score": 0.5168832513346839,
+            "support": 656.0
+          },
+          "weighted avg": {
+            "precision": 0.5466091637018543,
+            "recall": 0.5228658536585366,
+            "f1-score": 0.528684549069407,
+            "support": 656.0
+          }
+        }
+      },
+      "best_parameters": {
+        "classifier__C": 0.3
+      }
+    }
+  },
+  "dataset_audit": {
+    "source": "data/water_potability.csv",
+    "original_shape": [
+      3276,
+      10
+    ],
+    "cleaned_shape": [
+      3276,
+      10
+    ],
+    "original_columns": [
+      "ph",
+      "Hardness",
+      "Solids",
+      "Chloramines",
+      "Sulfate",
+      "Conductivity",
+      "Organic_carbon",
+      "Trihalomethanes",
+      "Turbidity",
+      "Potability"
+    ],
+    "columns": [
+      "ph",
+      "Hardness",
+      "Solids",
+      "Chloramines",
+      "Sulfate",
+      "Conductivity",
+      "Organic_carbon",
+      "Trihalomethanes",
+      "Turbidity",
+      "Potability"
+    ],
+    "dtypes": {
+      "ph": "float64",
+      "Hardness": "float64",
+      "Solids": "float64",
+      "Chloramines": "float64",
+      "Sulfate": "float64",
+      "Conductivity": "float64",
+      "Organic_carbon": "float64",
+      "Trihalomethanes": "float64",
+      "Turbidity": "float64",
+      "Potability": "int64"
+    },
+    "unnamed_columns_removed": [],
+    "all_missing_features_removed": [],
+    "duplicate_rows_removed": 0,
+    "missing_target_rows_removed": 0,
+    "missing_values": {
+      "ph": 491,
+      "Hardness": 0,
+      "Solids": 0,
+      "Chloramines": 0,
+      "Sulfate": 781,
+      "Conductivity": 0,
+      "Organic_carbon": 0,
+      "Trihalomethanes": 162,
+      "Turbidity": 0,
+      "Potability": 0
+    },
+    "target_distribution": {
+      "0": 1998,
+      "1": 1278
+    },
+    "features": [
+      "ph",
+      "Hardness",
+      "Solids",
+      "Chloramines",
+      "Sulfate",
+      "Conductivity",
+      "Organic_carbon",
+      "Trihalomethanes",
+      "Turbidity"
+    ],
+    "feature_statistics": {
+      "ph": {
+        "median": 7.036752103833548,
+        "mean": 7.080794504276835,
+        "min": 0.0,
+        "max": 13.999999999999998
+      },
+      "Hardness": {
+        "median": 196.96762686363076,
+        "mean": 196.36949601730151,
+        "min": 47.432,
+        "max": 323.124
+      },
+      "Solids": {
+        "median": 20927.833606520187,
+        "mean": 22014.092526077104,
+        "min": 320.942611274359,
+        "max": 61227.19600771213
+      },
+      "Chloramines": {
+        "median": 7.130298973883081,
+        "mean": 7.122276793425786,
+        "min": 0.3520000000000003,
+        "max": 13.127000000000002
+      },
+      "Sulfate": {
+        "median": 333.073545745888,
+        "mean": 333.7757766108135,
+        "min": 129.00000000000003,
+        "max": 481.0306423059972
+      },
+      "Conductivity": {
+        "median": 421.8849682800544,
+        "mean": 426.20511068255325,
+        "min": 181.483753985146,
+        "max": 753.3426195583046
+      },
+      "Organic_carbon": {
+        "median": 14.218337937208588,
+        "mean": 14.284970247677318,
+        "min": 2.1999999999999886,
+        "max": 28.30000000000001
+      },
+      "Trihalomethanes": {
+        "median": 66.62248509808484,
+        "mean": 66.39629294676803,
+        "min": 0.7379999999999995,
+        "max": 124.0
+      },
+      "Turbidity": {
+        "median": 3.955027562993039,
+        "mean": 3.966786169791058,
+        "min": 1.45,
+        "max": 6.739
+      }
+    }
+  },
+  "clustering": {
+    "selected_k": 2,
+    "silhouette_scores": {
+      "2": 0.081876157139514,
+      "3": 0.07659127586411205,
+      "4": 0.07279490078776492,
+      "5": 0.07370443053943833,
+      "6": 0.07447440323764183,
+      "7": 0.0732765656539666
+    }
+  }
+}
